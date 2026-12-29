@@ -10,7 +10,7 @@ Static site (HTML, CSS, vanilla JS). No build step. GSAP, ScrollTrigger and Leni
 - `assets/` — favicon and resume PDF
 
 ## Contact form
-The form uses FormSubmit (no signup). After deploying, send one test message from the live site, then click the Activate link FormSubmit emails to lakshityaduvanshi.dev@gmail.com. Optional: paste a Web3Forms key in `js</config.js`.
+Contact form: create a free form at formspree.io, copy the id from https://formspree.io/f/XXXXXXXX and paste XXXXXXXX into `FORMSPREE_ID` in `js/config.js`.
 
 ## Deploy
 Push this folder to GitHub, import the repo in Vercel (framework: Other). `vercel.json` is included.

@@ -21,15 +21,21 @@
     if ($('#cBot').checked) return;
     btn.disabled = true; note.textContent = 'Sending…';
     try {
-      const w3 = !!CFG.FORM_ACCESS_KEY;
-      const res = await fetch(w3 ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/' + MAIL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(w3
-          ? { access_key: CFG.FORM_ACCESS_KEY, subject: 'New portfolio message from ' + name, from_name: 'Portfolio', name, email, message: msg }
-          : { name, email, message: msg, _subject: 'New portfolio message from ' + name, _replyto: email, _template: 'table', _captcha: 'false' })
-      });
-      const data = await res.json();
-      if (!res.ok || !(data.success === true || data.success === 'true')) throw new Error(data.message || 'failed');
+      let url, payload, ok;
+      if (CFG.FORMSPREE_ID) {
+        url = 'https://formspree.io/f/' + CFG.FORMSPREE_ID;
+        payload = { name, email, message: msg, _subject: 'New portfolio message from ' + name };
+      } else if (CFG.FORM_ACCESS_KEY) {
+        url = 'https://api.web3forms.com/submit';
+        payload = { access_key: CFG.FORM_ACCESS_KEY, subject: 'New portfolio message from ' + name, from_name: 'Portfolio', name, email, message: msg };
+      } else {
+        url = 'https://formsubmit.co/ajax/' + MAIL;
+        payload = { name, email, message: msg, _subject: 'New portfolio message from ' + name, _replyto: email, _template: 'table', _captcha: 'false' };
+      }
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      ok = res.ok && (data.ok === true || data.success === true || data.success === 'true');
+      if (!ok) throw new Error(data.message || data.error || 'failed');
       note.textContent = 'Thanks ' + name.split(' ')[0] + ', your message was sent.'; form.reset();
     } catch (err) {
       const href = `mailto:${MAIL}?subject=${encodeURIComponent('Portfolio enquiry from ' + name)}&body=${encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')')}`;

@@ -1,8 +1,9 @@
-// Contact form delivery. Works out of the box with FormSubmit (no signup, no key).
-// First time only: after deploying, send one test message from the live site.
-// FormSubmit emails an "Activate" link to EMAIL; click it once and all later messages arrive in your inbox.
-// Optional: if you prefer Web3Forms, paste its access key below and it will be used instead.
+// Contact form delivery.
+// FORMSPREE_ID: create a free form at https://formspree.io (use lakshityaduvanshi.dev@gmail.com),
+// copy the form id from its endpoint URL https://formspree.io/f/XXXXXXXX and paste only XXXXXXXX below.
+// If FORMSPREE_ID is empty, the site falls back to Web3Forms (if FORM_ACCESS_KEY is set), then FormSubmit.
 window.SITE_CONFIG = {
+  FORMSPREE_ID: "mjyrljod",
   FORM_ACCESS_KEY: "",
   EMAIL: "lakshityaduvanshi.dev@gmail.com"
 };
