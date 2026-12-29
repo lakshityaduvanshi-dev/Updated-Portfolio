@@ -31,7 +31,11 @@
       const data = await res.json();
       if (!res.ok || !(data.success === true || data.success === 'true')) throw new Error(data.message || 'failed');
       note.textContent = 'Thanks ' + name.split(' ')[0] + ', your message was sent.'; form.reset();
-    } catch (err) { note.classList.add('err'); note.innerHTML = 'Could not send. Please email me at <a href="mailto:' + MAIL + '" style="text-decoration:underline">' + MAIL + '</a>'; }
+    } catch (err) {
+      const href = `mailto:${MAIL}?subject=${encodeURIComponent('Portfolio enquiry from ' + name)}&body=${encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')')}`;
+      note.classList.add('err'); note.innerHTML = 'Could not send directly. <a href="' + href + '" style="text-decoration:underline">Click here to send via your email app</a>.';
+      setTimeout(() => { location.href = href; }, 600);
+    }
     finally { btn.disabled = false; }
   });
 
